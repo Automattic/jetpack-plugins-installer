@@ -1,24 +1,36 @@
 {
 	"name": "automattic/jetpack-plugins-installer",
 	"description": "Handle installation of plugins from WP.org",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-a8c-mc-stats": "^4.1.0",
-		"automattic/jetpack-status": "^7.1.4"
+		"automattic/jetpack-a8c-mc-stats": "^4.1.1-alpha",
+		"automattic/jetpack-status": "^7.1.5-alpha"
 	},
 	"require-dev": {
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
 	"suggest": {
 		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
+	},
+	"extra": {
+		"branch-alias": {
+			"dev-trunk": "0.6.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-plugins-installer/compare/v${old}...v${new}"
+		},
+		"mirror-repo": "Automattic/jetpack-plugins-installer",
+		"textdomain": "jetpack-plugins-installer"
 	},
 	"scripts": {
 		"phpunit": [
@@ -26,17 +38,5 @@
 		],
 		"test-php": "@composer phpunit",
 		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"branch-alias": {
-			"dev-trunk": "0.6.x-dev"
-		},
-		"mirror-repo": "Automattic/jetpack-plugins-installer",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-plugins-installer/compare/v${old}...v${new}"
-		},
-		"textdomain": "jetpack-plugins-installer"
 	}
 }
